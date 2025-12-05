@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>智能瞭望数据分析处理系统</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">智能瞭望</div>
+    <nav class="nav">
+      {% if session.get('user') %}
+      <a href="{{ url_for('dashboard') }}">主页</a>
+      <a href="{{ url_for('data_view') }}">数据仓库</a>
+      <span class="user">{{ session['user']['username'] }}</span>
+      <a class="logout" href="{{ url_for('logout') }}">退出</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
+

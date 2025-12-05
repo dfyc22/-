@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>数据仓库</h2>
+  <form method="get" class="filters">
+    <input name="q" value="{{ q }}" placeholder="关键字检索">
+    <select name="date">
+      <option value="">全部日期</option>
+      {% for x in dates %}
+      <option value="{{ x }}" {% if d==x %}selected{% endif %}>{{ x }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn" type="submit">筛选</button>
+  </form>
+  <ul class="result-list">
+    {% for r in rows %}
+    <li class="result-item">
+      <div class="meta">{{ r.date }} | {{ r.keyword }}</div>
+      <a class="title" href="{{ r.url }}" target="_blank">{{ r.title }}</a>
+      <div class="snippet">{{ r.snippet }}</div>
+    </li>
+    {% endfor %}
+    {% if rows|length == 0 %}
+    <li class="empty">无匹配数据</li>
+    {% endif %}
+  </ul>
+</div>
+{% endblock %}
+

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>登录</h2>
+  {% if error %}
+  <div class="alert">{{ error }}</div>
+  {% endif %}
+  <form method="post" class="form-grid">
+    <label>用户名</label>
+    <input name="username" placeholder="admin" required>
+    <label>密码</label>
+    <input type="password" name="password" placeholder="admin888" required>
+    <button type="submit" class="btn primary">登录</button>
+  </form>
+  <div class="hint">默认管理员：admin / admin888</div>
+  <div class="desc">支持SQLite用户校验</div>
+  <div class="tip">请勿在公共环境输入真实凭据</div>
+</div>
+{% endblock %}
+

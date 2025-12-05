@@ -1,0 +1,32 @@
+:root{--bg:#0b0f1a;--card:#121826;--text:#e8eef9;--muted:#9aa4b2;--pri:#3b82f6;--accent:#22d3ee}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,PingFang SC,Microsoft YaHei,sans-serif;background:linear-gradient(135deg,#0b0f1a,#0d1220);color:var(--text)}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#0d1323;border-bottom:1px solid #1f2937;position:sticky;top:0;z-index:10}
+.brand{font-weight:700;letter-spacing:1px;color:#fff}
+.nav a{color:var(--muted);text-decoration:none;margin-left:16px}
+.nav .logout{color:#f87171}
+.nav .user{margin-left:12px;color:#cbd5e1}
+.container{max-width:1000px;margin:24px auto;padding:0 16px}
+.card{background:var(--card);border:1px solid #1f2937;border-radius:14px;padding:18px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+h2{margin:0 0 16px 0;font-size:20px}
+.form-grid{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center}
+.form-grid input{padding:10px;border-radius:10px;border:1px solid #334155;background:#0b1220;color:var(--text)}
+.btn{padding:10px 14px;border-radius:10px;border:1px solid #334155;background:#0b1220;color:var(--text);cursor:pointer}
+.btn.primary{background:linear-gradient(90deg,var(--pri),var(--accent));border:none}
+.alert{margin-bottom:12px;padding:10px;border-radius:10px;background:#1f2937;color:#fca5a5}
+.hint,.desc,.tip{margin-top:8px;color:var(--muted);font-size:12px}
+.search-bar{display:flex;gap:12px}
+.search-bar input{flex:1;padding:12px;border-radius:12px;border:1px solid #334155;background:#0b1220;color:var(--text)}
+.list-actions{display:flex;justify-content:space-between;align-items:center;margin:12px 0}
+.result-list{list-style:none;margin:0;padding:0}
+.result-item{display:flex;gap:12px;padding:12px;border-bottom:1px solid #1f2937}
+.result-item .title{color:#e2e8f0;text-decoration:none}
+.result-item .snippet{color:var(--muted);margin-top:4px}
+.result-item .meta{color:#94a3b8;font-size:12px;margin-bottom:6px}
+.select{display:flex;align-items:flex-start}
+.empty{padding:12px;color:#94a3b8}
+.filters{display:flex;gap:10px;margin-bottom:12px}
+.filters input,.filters select{padding:10px;border-radius:10px;border:1px solid #334155;background:#0b1220;color:var(--text)}
+@media (max-width:640px){.form-grid{grid-template-columns:1fr}.form-grid label{display:none}.search-bar{flex-direction:column}}
+
